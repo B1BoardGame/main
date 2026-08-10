@@ -518,6 +518,87 @@
            애니메이션 최소화 설정
            ========================================================= */
 
+        /* =========================================================
+           다크모드
+           사용자의 기기/브라우저가 다크모드를 사용할 때 적용
+           ========================================================= */
+
+        @media (prefers-color-scheme: dark) {
+            html {
+                background: #17181c;
+            }
+
+            body {
+                color: #e8e8ea;
+
+                background:
+                    linear-gradient(
+                        145deg,
+                        #1b1d21 0%,
+                        #141519 100%
+                    );
+            }
+
+            .profile-image {
+                background: #25272d;
+
+                box-shadow:
+                    0 5px 18px rgba(0, 0, 0, 0.28);
+            }
+
+            .profile-placeholder {
+                background: #25272d;
+            }
+
+            .profile-description {
+                color: #a7a9ae;
+            }
+
+            .link {
+                background: rgba(37, 39, 45, 0.96);
+
+                box-shadow:
+                    0 3px 12px rgba(0, 0, 0, 0.24);
+            }
+
+            .link:hover {
+                background: #2b2e34;
+
+                box-shadow:
+                    0 7px 20px rgba(0, 0, 0, 0.32);
+            }
+
+            .link:active {
+                box-shadow:
+                    0 2px 8px rgba(0, 0, 0, 0.26);
+            }
+
+            .link:focus-visible {
+                outline-color: rgba(255, 255, 255, 0.28);
+            }
+
+            .link-icon {
+                background: #30333a;
+            }
+
+            .link-description {
+                color: #a0a2a8;
+            }
+
+            .link-more {
+                color: #8f9299;
+            }
+
+            .link-section-title {
+                color: #a0a2a8;
+            }
+
+            .footer {
+                color: #777a82;
+            }
+        }
+
+
         @media (prefers-reduced-motion: reduce) {
             .link {
                 transition: none;
@@ -675,6 +756,10 @@
             description: "난이도, 매커니즘, 인원 등을 이용하여 게임 목록을 검색할 수 있습니다."
         },
 
+        {
+            type: "section",
+            title: ""
+        },
 
         {
             title: "[카카오톡 채널] 예약 및 이용문의",
@@ -699,13 +784,6 @@
             description: "B1 관련한 혜택과 정보를 가장 먼저 제공하고 게임과 모임 정보를 공유합니다."
         },
 
-
-        {
-            type: "section",
-            title: ""
-        },
-
-
         {
             title: "[네이버지도] B1 보드게임카페 부평구청점",
             url: "https://naver.me/FQVzz4GS",
@@ -718,6 +796,11 @@
             url: "https://kko.to/2FDoIm-PhN",
             icon: "📍",
             description: ""
+        },
+
+        {
+            type: "section",
+            title: ""
         },
 
         {
@@ -734,6 +817,11 @@
             description: ""
         },
 
+        {
+            type: "section",
+            title: ""
+        },
+        
         {
             title: "[SNS] Instagram",
             url: "https://www.instagram.com/b1_boardgame.bupyeong",
