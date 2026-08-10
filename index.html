@@ -8,6 +8,10 @@
         content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     >
 
+    <link rel="icon" type="image/png" href="images/profile.png">
+    <link rel="shortcut icon" type="image/png" href="images/profile.png">
+    <link rel="apple-touch-icon" href="images/profile.png">
+
     <meta
         name="theme-color"
         content="#f5f5f5"
@@ -350,6 +354,25 @@
 
 
         /* =========================================================
+           Section / Spacer
+           ========================================================= */
+
+        .link-section {
+            width: 100%;
+            margin-top: 14px;
+        }
+
+        .link-section-title {
+            margin: 0 4px 8px;
+            font-size: 13px;
+            font-weight: 650;
+            line-height: 1.4;
+            color: #888;
+            word-break: keep-all;
+        }
+
+
+        /* =========================================================
            Footer
            ========================================================= */
 
@@ -625,25 +648,22 @@
 
     /* ============================================================
        링크 목록
-       
-       ★ 링크를 추가할 때는 아래 형식을 그대로 복사하세요.
-       
+
+       일반 링크:
        {
            title: "링크 이름",
            url: "https://example.com",
            icon: "🔗",
-           description: "간단한 설명",
-           enabled: true
-       },
-       
-       ★ 삭제하고 싶으면 해당 블록 전체를 삭제하면 됩니다.
-       
-       ★ 잠시 숨기고 싶으면
-       
-           enabled: false
-       
-       로 변경하면 됩니다.
-       
+           description: "간단한 설명"
+       }
+
+       섹션 / 큰 간격:
+       {
+           type: "section",
+           title: ""
+       }
+
+       title을 입력하면 구분 제목도 표시됩니다.
        ============================================================ */
 
     const LINKS = [
@@ -652,8 +672,7 @@
             title: "[게임검색 및 위치] 보유게임 목록",
             url: "https://b1boardgame.github.io/gamelist/",
             icon: "🎲",
-            description: "난이도, 매커니즘, 인원 등을 이용하여 게임 목록을 검색할 수 있습니다.",
-            enabled: true
+            description: "난이도, 매커니즘, 인원 등을 이용하여 게임 목록을 검색할 수 있습니다."
         },
 
 
@@ -661,8 +680,7 @@
             title: "[카카오톡 채널] 예약 및 이용문의",
             url: "https://pf.kakao.com/_Byxhxfn/chat",
             icon: "💬",
-            description: "무엇이든 편하게 물어보세요(대관, 분실물 등)",
-            enabled: true
+            description: "무엇이든 편하게 물어보세요(대관, 분실물 등)"
         },
 
 
@@ -670,8 +688,7 @@
             title: "[네이버 예약] 마작 전탁 예약",
             url: "https://pcmap.place.naver.com/place/1618593021/ticket",
             icon: "🀄️",
-            description: "렉스3로 빠르게 마작을 시작하세요!",
-            enabled: true
+            description: "렉스3로 빠르게 마작을 시작하세요!"
         },
 
 
@@ -679,8 +696,13 @@
             title: "[카카오톡 오픈채팅] B1 오픈채팅방",
             url: "https://open.kakao.com/o/go7Sjyrh",
             icon: "ℹ️",
-            description: "B1 관련한 혜택과 정보를 가장 먼저 제공하고 게임과 모임 정보를 공유합니다.",
-            enabled: true
+            description: "B1 관련한 혜택과 정보를 가장 먼저 제공하고 게임과 모임 정보를 공유합니다."
+        },
+
+
+        {
+            type: "section",
+            title: ""
         },
 
 
@@ -688,40 +710,35 @@
             title: "[네이버지도] B1 보드게임카페 부평구청점",
             url: "https://naver.me/FQVzz4GS",
             icon: "📍",
-            description: "",
-            enabled: true
+            description: ""
         },
 
         {
             title: "[카카오맵] B1 보드게임카페 부평구청점",
             url: "https://kko.to/2FDoIm-PhN",
             icon: "📍",
-            description: "",
-            enabled: true
+            description: ""
         },
 
         {
             title: "[랭킹] B1 마작 플레이어 순위",
             url: "https://b1boardgame.github.io/mahjong",
             icon: "🥇",
-            description: "",
-            enabled: true
+            description: ""
         },
 
         {
             title: "[랭킹] B1 가이아 프로젝트 플레이어 순위",
             url: "https://b1boardgame.github.io/gaiaproject",
             icon: "🥇",
-            description: "",
-            enabled: true
+            description: ""
         },
 
         {
             title: "[SNS] Instagram",
             url: "https://www.instagram.com/b1_boardgame.bupyeong",
             icon: "📷",
-            description: "",
-            enabled: true
+            description: ""
         }
 
         /*
@@ -737,7 +754,6 @@
          *     url: "https://example.com",
          *     icon: "⭐",
          *     description: "새로운 링크 설명",
-         *     enabled: true
          * }
          *
          * ========================================================
@@ -823,9 +839,35 @@
         document.getElementById("links");
 
 
-    LINKS
-        .filter(link => link.enabled !== false)
-        .forEach(link => {
+    LINKS.forEach(link => {
+
+            if (link.type === "section") {
+
+                const section =
+                    document.createElement("div");
+
+                section.className = "link-section";
+
+                if (
+                    link.title &&
+                    link.title.trim() !== ""
+                ) {
+                    const sectionTitle =
+                        document.createElement("div");
+
+                    sectionTitle.className =
+                        "link-section-title";
+
+                    sectionTitle.textContent =
+                        link.title;
+
+                    section.appendChild(sectionTitle);
+                }
+
+                linksContainer.appendChild(section);
+
+                return;
+            }
 
             const anchor =
                 document.createElement("a");
